@@ -1,0 +1,30 @@
+use std::io;
+use std::cmp::Ordering;
+use rand::{RngExt};
+
+fn main() {
+    println!("Hello, in this little game you have to guess a number between 1 and 100");
+
+    let mut range = rand::rng();
+    let secret_number = range.random_range(1..100);
+
+    loop {
+        println!("Guess the number:");
+
+        let mut guess : String = String::new();
+
+        io::stdin()
+            .read_line(&mut guess)
+            .expect("Failed to read line");
+
+        let guess: u32 = guess.trim().parse().expect("Please type a number!");
+
+        println!("You guessed: {}", guess);
+
+        match guess.cmp(&secret_number) {
+            Ordering::Less => println!("But it's too small!"),
+            Ordering::Greater => println!("But it's too big!"),
+            Ordering::Equal => println!("And you win!"),
+        }
+    }
+}
