@@ -1,5 +1,6 @@
 use std::io;
 use std::cmp::Ordering;
+use colored::Colorize;
 use rand::{RngExt};
 
 fn main() {
@@ -22,9 +23,9 @@ fn main() {
         println!("You guessed: {}", guess);
 
         match guess.cmp(&secret_number) {
-            Ordering::Less => println!("But it's too small!"),
-            Ordering::Greater => println!("But it's too big!"),
-            Ordering::Equal => println!("And you win!"),
+            Ordering::Less => println!("{}", "But it's too small!".red()),
+            Ordering::Greater => println!("{}", "But it's too big!".red()),
+            Ordering::Equal => println!("{}", "And you win!".green()),
         }
     }
 }
